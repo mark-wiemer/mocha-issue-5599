@@ -1,16 +1,17 @@
-# ESM extension sample
+# Mocha issue 5599
 
-This extension sample uses the newly added support for ESM extension. 
+https://github.com/mochajs/mocha/issues/5599
 
-**AT THE TIME THIS IS ONLY SUPPORTED FOR NODEJS EXTENSIONS**
+When using Mocha to test a VS Code extension (per VS Code's official docs [citation needed]), a new VS Code window is supposed to open, Mocha tests are supposed to run and be logged in the original terminal, and then the new VS Code window closes. I, Mark Wiemer, know this because this is how things work for AHK++, an extension I've maintained for years.
 
+In this repro, the VS Code test instance launches but the test never start.
 
-This the rough outline of changes to enable ESM extensions
+## Repro steps:
 
-* declare `"type": "module"` in `package.json`, alternatively use the `.mjs` ending for the `main`
-* only use ESM imports, like `import('./my_module`) and `import('vscode')`
-* for testing see the ESM-annotated lines in `test/suite/index.js` and use "Debug > Extension Tests" or use `npm run test`
+```sh
+npm i
+```
 
-## License
-
-This project is licensed under the MIT License - see the [LICENSE.txt](LICENSE.txt) file for details.
+```sh
+npm test
+```
