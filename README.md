@@ -6,7 +6,7 @@ When using Mocha to test a VS Code extension (per VS Code's official docs [citat
 
 In this repro, the VS Code test instance launches but the test never start.
 
-## Repro steps:
+## Repro steps
 
 ```sh
 npm i
